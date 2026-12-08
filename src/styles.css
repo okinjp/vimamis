@@ -1,0 +1,31 @@
+:root {
+  color: #242338;
+  background: #f7f6fb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app-shell { margin: 0 auto; max-width: 760px; padding: 3rem 1rem; }
+.app-header { margin-bottom: 2rem; }
+.app-header h1 { margin: 0.1rem 0; font-size: 2.5rem; }
+.app-header p { color: #68677b; }
+.eyebrow { color: #563acc !important; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.instance-form { padding: 1rem; border: 1px solid #dedcea; border-radius: 0.8rem; background: #fff; }
+.instance-form label { display: block; font-weight: 700; margin-bottom: 0.5rem; }
+.instance-controls { display: flex; gap: 0.5rem; }
+input { min-width: 0; flex: 1; padding: 0.7rem; border: 1px solid #bcb9cd; border-radius: 0.45rem; font: inherit; }
+button { padding: 0.7rem 1.1rem; border: 0; border-radius: 0.45rem; color: #fff; background: #563acc; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { cursor: wait; opacity: 0.65; }
+.timeline { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+.status-card { display: flex; gap: 0.8rem; padding: 1rem; border: 1px solid #dedcea; border-radius: 0.8rem; background: #fff; }
+.avatar { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; }
+.status-body { min-width: 0; flex: 1; }
+.status-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.status-meta span, .status-meta time { color: #68677b; font-size: 0.9rem; }
+.status-content { margin: 0.8rem 0; overflow-wrap: anywhere; }
+.status-content p { margin: 0 0 0.5rem; }
+.status-actions { display: flex; flex-wrap: wrap; gap: 1rem; color: #68677b; font-size: 0.85rem; }
+.empty-state { margin-top: 2rem; color: #68677b; text-align: center; }
+.error { margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 0.5rem; color: #8d1d2c; background: #ffe8ec; }
+@media (max-width: 520px) { .instance-controls { flex-direction: column; } }
