@@ -26,4 +26,5 @@ export interface TimelinePage {
 
 export interface TimelineAdapter {
   getPublicTimeline(limit?: number): Promise<TimelinePage>;
+  getNextPage(url: string): Promise<TimelinePage>;
 }

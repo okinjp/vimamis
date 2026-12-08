@@ -39,8 +39,10 @@ function StatusCard({ status }: { status: Status }) {
 export default function App() {
   const [origin, setOrigin] = useState("");
   const [statuses, setStatuses] = useState<Status[]>([]);
+  const [nextPage, setNextPage] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   async function loadTimeline(event: FormEvent) {
     event.preventDefault();
@@ -50,10 +52,26 @@ export default function App() {
       const adapter = createMastodonAdapter(origin);
       const page = await adapter.getPublicTimeline();
       setStatuses(page.items);
+      setNextPage(page.next);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "予期しないエラーが発生しました。");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function loadNextPage() {
+    if (!nextPage) return;
+    setError("");
+    setLoadingMore(true);
+    try {
+      const page = await createMastodonAdapter(origin).getNextPage(nextPage);
+      setStatuses((current) => [...current, ...page.items]);
+      setNextPage(page.next);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "予期しないエラーが発生しました。");
+    } finally {
+      setLoadingMore(false);
     }
   }
 
@@ -87,6 +105,16 @@ export default function App() {
         ) : (
           <div className="timeline">
             {statuses.map((status) => <StatusCard key={status.id} status={status} />)}
+            {nextPage && (
+              <button
+                className="load-more"
+                type="button"
+                onClick={loadNextPage}
+                disabled={loadingMore}
+              >
+                {loadingMore ? "読み込み中…" : "次の投稿を読み込む"}
+              </button>
+            )}
           </div>
         )}
       </section>

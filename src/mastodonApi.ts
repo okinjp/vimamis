@@ -45,23 +45,39 @@ function mapStatus(status: {
   };
 }
 
+async function fetchPage(
+  url: string,
+  fetcher: typeof fetch,
+): Promise<TimelinePage> {
+  const response = await fetcher(url, {
+    headers: { Accept: "application/json" },
+  });
+  if (!response.ok) {
+    throw new Error(`タイムラインを取得できませんでした (${response.status})`);
+  }
+
+  const link = response.headers.get("Link") ?? "";
+  const next = link.match(/<([^>]+)>;\s*rel="next"/)?.[1] ?? null;
+  const statuses = (await response.json()) as Parameters<typeof mapStatus>[0][];
+  return { items: statuses.map(mapStatus), next };
+}
+
 export function createMastodonAdapter(origin: string, fetcher = fetch): TimelineAdapter {
   const baseUrl = normalizeOrigin(origin);
 
   return {
     async getPublicTimeline(limit = 20): Promise<TimelinePage> {
-      const response = await fetcher(
+      return fetchPage(
         `${baseUrl}${apiPath}?limit=${encodeURIComponent(String(limit))}`,
-        { headers: { Accept: "application/json" } },
+        fetcher,
       );
-      if (!response.ok) {
-        throw new Error(`タイムラインを取得できませんでした (${response.status})`);
+    },
+    async getNextPage(url: string): Promise<TimelinePage> {
+      const nextUrl = new URL(url);
+      if (nextUrl.origin !== baseUrl || nextUrl.pathname !== apiPath) {
+        throw new Error("次のページの接続先が現在のインスタンスと一致しません。");
       }
-
-      const link = response.headers.get("Link") ?? "";
-      const next = link.match(/<([^>]+)>;\s*rel="next"/)?.[1] ?? null;
-      const statuses = (await response.json()) as Parameters<typeof mapStatus>[0][];
-      return { items: statuses.map(mapStatus), next };
+      return fetchPage(nextUrl.toString(), fetcher);
     },
   };
 }

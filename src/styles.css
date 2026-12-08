@@ -17,6 +17,7 @@ body { margin: 0; }
 input { min-width: 0; flex: 1; padding: 0.7rem; border: 1px solid #bcb9cd; border-radius: 0.45rem; font: inherit; }
 button { padding: 0.7rem 1.1rem; border: 0; border-radius: 0.45rem; color: #fff; background: #563acc; font: inherit; font-weight: 700; cursor: pointer; }
 button:disabled { cursor: wait; opacity: 0.65; }
+.load-more { width: 100%; margin-top: 0.25rem; }
 .timeline { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
 .status-card { display: flex; gap: 0.8rem; padding: 1rem; border: 1px solid #dedcea; border-radius: 0.8rem; background: #fff; }
 .avatar { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; }
