@@ -6,7 +6,30 @@ Mastodon Like Web Client for Mastodon/Misskey
 Mastodon 5 系の操作感を基調に、Mastodon 互換 API を持つサーバーと
 Misskey を利用できる Web クライアントを目指す。レスポンシブな画面で、
 PWA としてインストールでき、複数サーバー・複数アカウントを切り替えて利用できる。
-この文書は初期設計であり、現在アプリケーションは未実装である。
+この文書は初期設計と実装状況を記録する。
+
+## 現在の実装
+
+TypeScript / React / Vite による PWA の最小実装から、以下の設計範囲を実装済みである。
+
+- Mastodon 互換 API と Misskey の共通アダプター
+- Mastodon OAuth 2.0 + PKCE と Misskey MiAuth、複数アカウントの分離
+- 公開・ホーム・ローカル・リストタイムライン、通知、会話、プロフィール、検索、トレンド
+- 投稿・返信・編集・削除、公開範囲、CW、メディア、ページ送り
+- お気に入り、ブースト／Renote、ブックマーク、ピン、フォロー・ミュート・ブロック
+- 絵文字リアクション、カスタム絵文字の安全な表示、Fedibird／Pleroma 系エンドポイント
+- Service Worker によるアプリシェル、アカウント別のオフライン下書き
+- HTML の許可リストサニタイズ、HTTP 接続先の拒否（ローカル開発用ループバックを除く）
+
+`npm test` は Mastodon／Misskey の実 HTTP モック契約、OAuth／MiAuth コールバック、
+安全な投稿表示、ページ送り、入力検証を確認する。`npm run build` は型検査と
+本番ビルドを行う。`npm run dev` でローカル実行できる。
+
+実サーバーごとの対応はコードや互換 API の存在だけでは確認済みとせず、設定画面に
+示す機能状態を「未確認」から始める。Fedibird、Pleroma、Friendica、各 Mastodon 5 系、
+Misskey の対象バージョンでの実サーバー試験は、資格情報と対象環境を得た後に行う。
+Friendica のログイン方式も対象バージョンで確認するまで Mastodon OAuth と同一視しない。
+プッシュ通知、ストリーミング、自動再送信、投票の作成は引き続き初期実装の対象外である。
 
 ### 対象としないこと
 
