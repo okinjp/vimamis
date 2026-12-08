@@ -44,6 +44,11 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
 
+  function mergeStatuses(current: Status[], incoming: Status[]): Status[] {
+    const seen = new Set(current.map((status) => status.id));
+    return [...current, ...incoming.filter((status) => !seen.has(status.id))];
+  }
+
   async function loadTimeline(event: FormEvent) {
     event.preventDefault();
     setError("");
@@ -66,7 +71,7 @@ export default function App() {
     setLoadingMore(true);
     try {
       const page = await createMastodonAdapter(origin).getNextPage(nextPage);
-      setStatuses((current) => [...current, ...page.items]);
+      setStatuses((current) => mergeStatuses(current, page.items));
       setNextPage(page.next);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "予期しないエラーが発生しました。");
@@ -82,7 +87,7 @@ export default function App() {
         <h1>vimamis</h1>
         <p>接続先を指定して公開タイムラインを表示します。</p>
       </header>
-      <form className="instance-form" onSubmit={loadTimeline}>
+      <form id="instance-form" className="instance-form" onSubmit={loadTimeline}>
         <label htmlFor="instance">インスタンス</label>
         <div className="instance-controls">
           <input
@@ -93,13 +98,18 @@ export default function App() {
             placeholder="mastodon.social"
             required
           />
-          <button type="submit" disabled={loading}>
+          <button type="submit" disabled={loading || loadingMore}>
             {loading ? "読み込み中…" : "接続"}
           </button>
         </div>
       </form>
       {error && <p className="error" role="alert">{error}</p>}
       <section aria-live="polite">
+        {statuses.length > 0 && (
+          <button className="refresh" type="submit" form="instance-form" disabled={loading || loadingMore}>
+            再読み込み
+          </button>
+        )}
         {statuses.length === 0 && !loading && !error ? (
           <p className="empty-state">タイムラインはまだ読み込まれていません。</p>
         ) : (
